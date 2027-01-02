@@ -4,19 +4,14 @@ class Solution(object):
         :type s: str
         :rtype: int
         """
-        seen=set()
-        arr=[]
+        sec=-1
+        lar=-1
         for ch in s:
             if '0'<=ch<='9':
-                if ch not in seen:
-                    arr.append(int(ch))
-                    seen.add(ch)
-                
-            
-        arr.sort()
-        if len(arr)<=1:
-            return -1
-        else:
-            return arr[-2]
-
-        
+                digit=int(ch)
+                if digit>lar:
+                    sec=lar
+                    lar=digit
+                elif sec<digit<lar:
+                    sec=digit
+        return sec
